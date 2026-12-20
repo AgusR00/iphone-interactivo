@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#07070d">
+    <title>iPhone 14 Pro · Simulador</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header class="encabezado">
+        <h1>iPhone 14 Pro</h1>
+        <span id="nombreColor">Morado oscuro</span>
+    </header>
+    <button id="ayuda" aria-label="Cómo usar el simulador" title="Cómo usar el simulador"><svg class="ico" aria-hidden="true"><use href="#i-pregunta"></use></svg> <span>Cómo usar</span></button>
+
+    <main>
+        <div class="phone" id="telefono" data-color="deep-purple">
+            <div class="buttons">
+                <div class="left">
+                    <button class="button" data-modo="silencio" title="Silencio (M)" aria-label="Silencio"></button>
+                    <button class="button" id="subir" title="Subir volumen" aria-label="Subir volumen"></button>
+                    <button class="button" id="bajar" title="Bajar volumen" aria-label="Bajar volumen"></button>
+                </div>
+                <div class="right">
+                    <button class="button" id="encendido" title="Bloquear o encender (P)" aria-label="Bloquear o encender"></button>
+                </div>
+            </div>
+
+            <div class="screen-container" id="pantalla">
+                <!-- Las dos mitades del fondo usan los mismos colores. -->
+                <div class="bg" aria-hidden="true">
+                    <div class="section"><div class="glow"></div></div>
+                    <div class="section"><div class="glow"></div></div>
+                </div>
+
+                <!-- Pantalla de bloqueo -->
+                <section id="bloqueo" class="vista" aria-label="Pantalla de bloqueo">
+                    <button id="fechaGrande" aria-label="Desbloquear">
+                        <svg class="ico" aria-hidden="true"><use href="#i-candado"></use></svg>
+                        <span id="fecha"></span>
+                        <time class="hora">00:00</time>
+                    </button>
+                    <div class="reproductor cristal" id="reproductor" aria-label="Reproductor">
+                        <div class="ficha">
+                            <img class="portada" src="portadas/horizonte.svg" alt="">
+                            <div class="cancion"><b class="tituloCancion"></b><span class="artista"></span></div>
+                            <span class="ondas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                        </div>
+                        <div class="bar">
+                            <span class="transcurrido">0:00</span>
+                            <input type="range" class="progreso" min="0" max="100" step="0.1" value="0" aria-label="Posición de la canción">
+                            <span class="falta">−1:13</span>
+                        </div>
+                        <div class="controles">
+                            <button class="anterior" aria-label="Canción anterior"><svg class="ico" aria-hidden="true"><use href="#i-siguiente"></use></svg></button>
+                            <button class="play" aria-label="Reproducir"><svg class="ico" aria-hidden="true"><use href="#i-play"></use></svg></button>
+                            <button class="siguiente" aria-label="Canción siguiente"><svg class="ico" aria-hidden="true"><use href="#i-siguiente"></use></svg></button>
+                        </div>
+                    </div>
+                    <div class="atajos">
+                        <button data-modo="linterna" aria-label="Linterna"><svg class="ico" aria-hidden="true"><use href="#i-linterna"></use></svg></button>
+                        <button id="desbloquear">Deslizá para abrir</button>
+                        <button data-app="camara" aria-label="Cámara"><svg class="ico" aria-hidden="true"><use href="#i-camara"></use></svg></button>
+                    </div>
+                </section>
+
+                <section class="vista vidrio" id="clave" aria-label="Ingresar código" hidden>
+                    <svg class="ico" aria-hidden="true"><use href="#i-candado"></use></svg>
+                    <h2 id="pedidoClave" aria-live="polite">Ingresá el código</h2>
+                    <div id="puntos"><i></i><i></i><i></i><i></i></div>
+                    <div id="teclasPin"></div>
+                    <p>Código de prueba <b>1234</b></p>
+                    <button id="cancelarPin">Cancelar</button>
+                </section>
+
+                <!-- Inicio y accesos a las ocho aplicaciones -->
+                <section id="inicio" class="vista" aria-label="Inicio" hidden>
+                    <div class="widgets">
+                        <button data-app="calendario" id="agenda">
+                            <b id="semana"></b><span id="diaGrande"></span><span id="mesActual"></span>
+                        </button>
+                        <button data-app="musica" id="disco">
+                            <img class="portada" src="portadas/horizonte.svg" alt=""> <span class="tituloCancion"></span>
+                        </button>
+                    </div>
+                    <div class="grilla">
+                        <button data-app="calendario"><span class="icono calendario"><span id="diaCorto"></span><b id="dia"></b></span>Calendario</button>
+                        <button data-app="reloj"><span class="icono reloj"><span class="analogico"><i id="agujaHora"></i><i id="agujaMinuto"></i><i id="agujaSegundo"></i></span></span>Reloj</button>
+                        <button data-app="fotos"><span class="icono fotos"><i></i></span>Fotos</button>
+                        <button data-app="camara"><span class="icono camara"><svg class="ico" aria-hidden="true"><use href="#i-camara"></use></svg></span>Cámara</button>
+                    </div>
+                    <div class="grilla dock cristal">
+                        <button data-app="musica" aria-label="Música"><span class="icono musica"><svg class="ico" aria-hidden="true"><use href="#i-musica"></use></svg></span></button>
+                        <button data-app="notas" aria-label="Notas"><span class="icono notas"><svg class="ico" aria-hidden="true"><use href="#i-notas"></use></svg></span></button>
+                        <button data-app="calculadora" aria-label="Calculadora"><span class="icono calculadora"><svg class="ico" aria-hidden="true"><use href="#i-calculadora"></use></svg></span></button>
+                        <button data-app="ajustes" aria-label="Ajustes"><span class="icono ajustes"><svg class="ico" aria-hidden="true"><use href="#i-ajustes"></use></svg></span></button>
+                    </div>
+                </section>
+
+                <section id="musica" class="vista app" hidden>
+                    <div class="barraApp"><h2>Música</h2>
+                        <label class="archivo">Agregar <svg class="ico" aria-hidden="true"><use href="#i-mas"></use></svg><input type="file" id="archivo" accept="audio/*" multiple></label>
+                    </div>
+                    <div class="album"><img class="portada" src="portadas/horizonte.svg" alt=""></div>
+                    <div class="cancion"><b class="tituloCancion"></b><span class="artista"></span></div>
+                    <div class="bar">
+                        <span class="transcurrido">0:00</span>
+                        <input type="range" class="progreso" min="0" max="100" step="0.1" value="0" aria-label="Posición de la canción">
+                        <span class="falta">−1:13</span>
+                    </div>
+                    <div class="controles">
+                        <button class="anterior" aria-label="Canción anterior"><svg class="ico" aria-hidden="true"><use href="#i-siguiente"></use></svg></button>
+                        <button class="play" aria-label="Reproducir"><svg class="ico" aria-hidden="true"><use href="#i-play"></use></svg></button>
+                        <button class="siguiente" aria-label="Canción siguiente"><svg class="ico" aria-hidden="true"><use href="#i-siguiente"></use></svg></button>
+                    </div>
+                    <div class="nivel"><svg class="ico" aria-hidden="true"><use href="#i-volumen"></use></svg> <input class="volumen" type="range" min="0" max="100" aria-label="Volumen"></div>
+                    <div id="listaMusica" class="scroll"></div>
+                </section>
+
+                <section class="vista app clara" id="notas" hidden>
+                    <div id="listaNotas">
+                        <div class="barraApp"><h2>Notas</h2><button id="nuevaNota">Nueva <svg class="ico" aria-hidden="true"><use href="#i-mas"></use></svg></button></div>
+                        <input id="buscarNota" type="search" placeholder="Buscar" aria-label="Buscar notas">
+                        <div id="misNotas" class="scroll"></div>
+                    </div>
+                    <div id="editor" hidden>
+                        <div class="barraApp">
+                            <button id="volverNotas"><svg class="ico" aria-hidden="true"><use href="#i-volver"></use></svg> Notas</button>
+                            <button id="eliminarNota" aria-label="Eliminar nota"><svg class="ico" aria-hidden="true"><use href="#i-borrar"></use></svg></button>
+                            <button id="guardarNota">Listo</button>
+                        </div>
+                        <textarea id="textoNota" aria-label="Contenido de la nota" placeholder="Escribí una nota…" maxlength="12000"></textarea>
+                        <small id="estadoNota"></small>
+                    </div>
+                </section>
+
+                <section class="vista app" id="calculadora" aria-label="Calculadora" hidden>
+                    <output id="resultado">0</output>
+                    <div id="teclasCalc"></div>
+                </section>
+
+                <section class="vista app" id="reloj" hidden>
+                    <h2>Reloj</h2>
+                    <div id="pestanas">
+                        <button data-reloj="local" class="elegida">Hora</button>
+                        <button data-reloj="crono">Cronómetro</button>
+                        <button data-reloj="cuenta">Temporizador</button>
+                    </div>
+                    <div id="local" class="modoReloj">
+                        <div class="analogico grande"><i id="grandeHora"></i><i id="grandeMinuto"></i><i id="grandeSegundo"></i></div>
+                        <time class="hora"></time><span id="fechaReloj"></span>
+                    </div>
+                    <div id="crono" class="modoReloj" hidden>
+                        <output id="tiempoCrono">00:00,00</output>
+                        <div class="pareja"><button id="reiniciar">Reiniciar</button><button id="iniciar">Iniciar</button></div>
+                        <div id="vueltas" class="scroll"></div>
+                    </div>
+                    <div id="cuenta" class="modoReloj" hidden>
+                        <output id="restante" hidden>01:00</output>
+                        <div id="duracionTimer">
+                            <label><input id="minutos" type="number" min="0" max="99" value="1">min</label>
+                            <label><input id="segundos" type="number" min="0" max="59" value="0">s</label>
+                        </div>
+                        <div class="pareja"><button id="cancelarTimer">Cancelar</button><button id="iniciarTimer">Iniciar</button></div>
+                    </div>
+                </section>
+
+                <section class="vista app clara" id="calendario" hidden>
+                    <div class="barraApp"><h2>Calendario</h2><button id="hoy">Hoy</button></div>
+                    <div class="barraApp fechas">
+                        <button id="anteriorMes" aria-label="Mes anterior"><svg class="ico" aria-hidden="true"><use href="#i-volver"></use></svg></button>
+                        <strong id="mes"></strong>
+                        <button id="siguienteMes" aria-label="Mes siguiente"><svg class="ico" aria-hidden="true"><use href="#i-volver"></use></svg></button>
+                    </div>
+                    <div id="dias"></div>
+                    <p id="fechaElegida"></p>
+                </section>
+                <section class="vista app clara" id="ajustes" hidden>
+                    <h2>Ajustes</h2>
+                    <div class="scroll">
+                        <div class="grupo">
+                            <button data-modo="avion"><svg class="ico" aria-hidden="true"><use href="#i-avion"></use></svg> Modo avión<i></i></button>
+                            <button data-modo="wifi"><svg class="ico" aria-hidden="true"><use href="#i-wifi"></use></svg> Wi-Fi<i></i></button>
+                            <button data-modo="bluetooth"><svg class="ico" aria-hidden="true"><use href="#i-azul"></use></svg> Bluetooth<i></i></button>
+                            <button data-modo="senal"><svg class="ico" aria-hidden="true"><use href="#i-senal"></use></svg> Datos móviles<i></i></button>
+                        </div>
+                        <div class="grupo">
+                            <button data-modo="silencio"><svg class="ico" aria-hidden="true"><use href="#i-mudo"></use></svg> Modo silencio<i></i></button>
+                            <button data-modo="carga"><svg class="ico" aria-hidden="true"><use href="#i-rayo"></use></svg> Cargador<i></i></button>
+                            <button id="prueba"><svg class="ico" aria-hidden="true"><use href="#i-campana"></use></svg> Probar notificación</button>
+                        </div>
+                        <label class="nivel"><svg class="ico" aria-hidden="true"><use href="#i-sol"></use></svg> <input type="range" class="brillo" min="20" max="100" aria-label="Brillo"></label>
+                        <label class="nivel"><svg class="ico" aria-hidden="true"><use href="#i-volumen"></use></svg> <input type="range" min="0" max="100" class="volumen" aria-label="Volumen"></label>
+                        <h3>Color del teléfono</h3>
+                        <div class="palette"></div>
+                        <p class="pie">Los controles de conexión, carga y linterna actúan sobre el simulador.</p>
+                    </div>
+                </section>
+
+                <section id="camara" class="vista app" hidden>
+                    <div class="barraApp"><button id="salirCamara">Cerrar</button><button id="usarCamara">Usar mi cámara</button></div>
+                    <div class="visor">
+                        <img id="escena" src="portadas/horizonte.svg" alt="Paisaje de muestra">
+                        <video id="video" playsinline autoplay muted hidden></video>
+                        <div id="flash"></div>
+                    </div>
+                    <span id="tipoCamara">FOTO · DEMO</span>
+                    <div class="camaraBotones">
+                        <button id="ultimaFoto" aria-label="Última foto"><img src="portadas/horizonte.svg" alt="Última foto"></button>
+                        <button id="capturar" aria-label="Sacar foto"></button>
+                        <button id="girarCamara" aria-label="Cambiar cámara o paisaje"><svg class="ico" aria-hidden="true"><use href="#i-cambiar"></use></svg></button>
+                    </div>
+                </section>
+
+                <section class="vista app clara" id="fotos" hidden>
+                    <div class="barraApp"><h2>Fotos</h2><button data-app="camara" aria-label="Cámara"><svg class="ico" aria-hidden="true"><use href="#i-camara"></use></svg></button></div>
+                    <div id="galeria" class="scroll"></div>
+                    <p class="pie">Las capturas se conservan hasta recargar la página.</p>
+                </section>
+                <section class="vista app" id="detalleFoto" hidden>
+                    <div class="barraApp"><button id="volverFoto"><svg class="ico" aria-hidden="true"><use href="#i-volver"></use></svg> Volver</button><a download="foto.png" id="descargarFoto">Guardar</a></div>
+                    <img id="fotoGrande" alt="Vista ampliada">
+                </section>
+
+                <!-- Estado, centro de control y gestos -->
+                <div class="estado">
+                    <span id="operador">Personal</span>
+                    <time class="hora" id="horaCorta" hidden></time>
+                    <button id="abrirPanel" aria-label="Centro de control">
+                        <span id="iAvion" hidden><svg class="ico" aria-hidden="true"><use href="#i-avion"></use></svg></span><span id="iSenal"><svg class="ico" aria-hidden="true"><use href="#i-senal"></use></svg></span><span id="iWifi"><svg class="ico" aria-hidden="true"><use href="#i-wifi"></use></svg></span>
+                        <span class="bateria"><b class="porcentaje">84</b></span>
+                    </button>
+                </div>
+                <section id="panel" class="vista vidrio" aria-label="Centro de control" hidden>
+                    <div class="barraApp"><h2>Centro de control</h2><button id="cerrarPanel" aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-x"></use></svg></button></div>
+                    <div class="cuadros">
+                        <div class="conexiones">
+                            <button data-modo="avion" aria-label="Modo avión"><svg class="ico" aria-hidden="true"><use href="#i-avion"></use></svg></button>
+                            <button data-modo="senal" aria-label="Datos móviles"><svg class="ico" aria-hidden="true"><use href="#i-senal"></use></svg></button>
+                            <button data-modo="wifi" aria-label="Wi-Fi"><svg class="ico" aria-hidden="true"><use href="#i-wifi"></use></svg></button>
+                            <button data-modo="bluetooth" aria-label="Bluetooth"><svg class="ico" aria-hidden="true"><use href="#i-azul"></use></svg></button>
+                        </div>
+                        <div class="mini">
+                            <img class="portada" src="portadas/horizonte.svg" alt="">
+                            <b class="tituloCancion"></b>
+                            <div class="controles">
+                                <button class="anterior" aria-label="Canción anterior"><svg class="ico" aria-hidden="true"><use href="#i-siguiente"></use></svg></button>
+                                <button class="play" aria-label="Reproducir"><svg class="ico" aria-hidden="true"><use href="#i-play"></use></svg></button>
+                                <button class="siguiente" aria-label="Canción siguiente"><svg class="ico" aria-hidden="true"><use href="#i-siguiente"></use></svg></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ajustar">
+                        <label class="nivel"><svg class="ico" aria-hidden="true"><use href="#i-sol"></use></svg><input type="range" min="20" max="100" class="brillo" aria-label="Brillo"></label>
+                        <label class="nivel"><svg class="ico" aria-hidden="true"><use href="#i-volumen"></use></svg><input type="range" min="0" max="100" class="volumen" aria-label="Volumen"></label>
+                    </div>
+                    <div class="cuadros cortos">
+                        <button data-modo="silencio"><svg class="ico" aria-hidden="true"><use href="#i-mudo"></use></svg> Silencio</button>
+                        <button data-modo="carga"><svg class="ico" aria-hidden="true"><use href="#i-rayo"></use></svg> Cargador</button>
+                        <button data-modo="linterna"><svg class="ico" aria-hidden="true"><use href="#i-linterna"></use></svg> Linterna</button>
+                        <button data-app="camara"><svg class="ico" aria-hidden="true"><use href="#i-camara"></use></svg> Cámara</button>
+                    </div>
+                    <button id="notificacionPrueba"><svg class="ico" aria-hidden="true"><use href="#i-campana"></use></svg> Probar notificación</button>
+                </section>
+
+                <!-- Isla, con la barra debajo del nombre de la canción. -->
+                <aside class="notch-container" id="isla">
+                    <button id="abrirIsla" aria-label="Abrir reproductor" aria-expanded="false">
+                        <img class="portada" src="portadas/horizonte.svg" alt=""> <span class="ondas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                    </button>
+                    <div id="islaMusica" hidden>
+                        <div class="ficha">
+                            <img class="portada" src="portadas/horizonte.svg" alt="">
+                            <div class="cancion"><b class="tituloCancion"></b><span class="artista"></span></div>
+                            <span class="ondas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                        </div>
+                        <div class="controles">
+                            <button class="anterior" aria-label="Canción anterior"><svg class="ico" aria-hidden="true"><use href="#i-siguiente"></use></svg></button>
+                            <button class="play" aria-label="Reproducir"><svg class="ico" aria-hidden="true"><use href="#i-play"></use></svg></button>
+                            <button class="siguiente" aria-label="Canción siguiente"><svg class="ico" aria-hidden="true"><use href="#i-siguiente"></use></svg></button>
+                        </div>
+                        <div class="bar">
+                            <span class="transcurrido">0:00</span>
+                            <input type="range" class="progreso" min="0" max="100" step="0.1" value="0" aria-label="Posición de la canción">
+                            <span class="falta">−1:13</span>
+                        </div>
+                    </div>
+                    <div id="avisoIsla" role="status" hidden></div>
+                </aside>
+                <div class="camera"></div>
+                <div id="volumenLateral" hidden><i></i><svg class="ico" aria-hidden="true"><use href="#i-volumen"></use></svg></div>
+                <button class="cristal" id="notificacion" aria-live="polite" hidden>
+                    <span><svg class="ico" aria-hidden="true"><use href="#i-campana"></use></svg></span><span><b id="tituloAviso"></b><span id="textoAviso"></span></span><svg class="ico" aria-hidden="true"><use href="#i-x"></use></svg>
+                </button>
+                <button id="inicioBarra" aria-label="Volver a inicio o desbloquear"></button>
+                <div id="oscuridad"></div>
+                <button id="apagado" aria-label="Encender pantalla" hidden><svg class="ico" aria-hidden="true"><use href="#i-encendido"></use></svg></button>
+            </div>
+        </div>
+
+        <div class="palette" aria-label="Color del teléfono"></div>
+    </main>
+
+    <dialog id="guia">
+        <div class="barraApp"><h2>Cómo usar</h2><button id="cerrarAyuda" aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-x"></use></svg></button></div>
+        <p>Deslizá hacia arriba o tocá la barra inferior. El código de prueba es <b>1234</b>.</p>
+        <p>Tocá la isla negra para abrir el reproductor. Deslizá desde arriba o tocá la batería para ver el centro de control.</p>
+        <p>El botón derecho bloquea o enciende la pantalla. A la izquierda están el silencio y los dos botones de volumen.</p>
+        <div class="teclado">
+            <span>Encendido</span><kbd>P</kbd><span>Silencio</span><kbd>M</kbd>
+            <span>Volumen</span><kbd>↑ ↓</kbd><span>Reproducir o pausar</span><kbd>Espacio</kbd>
+            <span>Centro de control</span><kbd>C</kbd><span>Volver</span><kbd>Esc</kbd>
+        </div>
+        <button class="pruebaAyuda" id="cerrarYProbar">Probar notificación</button>
+    </dialog>
+    <audio id="audio" preload="metadata"></audio>
+    <audio id="alerta" preload="auto" src="audio/aviso.mp3"></audio>
+
+    <!-- Dibujos de los íconos -->
+    <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+<defs>
+<symbol id="i-pregunta" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="M9 9a3 3 0 1 1 5 2.2c-1 .8-2 1.3-2 2.8m0 3v.1"/></symbol>
+<symbol id="i-herramientas" viewBox="0 0 24 24"><path d="M3 7h3m6 0h9M3 17h10m6 0h2"/><circle cx="9" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></symbol>
+<symbol id="i-encendido" viewBox="0 0 24 24"><path d="M12 2v10M6.1 5.8a9 9 0 1 0 11.8 0"/></symbol>
+<symbol id="i-candado" viewBox="0 0 24 24"><path stroke-width="2.5" d="M7 10V7a5 5 0 0 1 10 0v3"/><rect fill="currentColor" stroke="none" x="4" y="9" width="16" height="13" rx="3"/></symbol>
+<symbol id="i-senal" viewBox="0 0 24 24"><path d="M3 19v-3m6 3v-7m6 7V8m6 11V4" stroke-width="4.2"/></symbol>
+<symbol id="i-wifi" viewBox="0 0 24 24"><path d="M1.7 8.5a15 15 0 0 1 20.6 0M5.4 12.6a10 10 0 0 1 13.2 0m-9.2 4a4 4 0 0 1 5.2 0" stroke-width="3"/><path d="m9.5 17 2.5 2.8 2.5-2.8" fill="currentColor"/></symbol>
+<symbol id="i-avion" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 10h6L4 2h3l7 8h6a2.4 2.4 0 0 1 0 4h-6l-7 8H4l4-8H2l-2 3V7z"/></symbol>
+<symbol id="i-azul" viewBox="0 0 24 24"><path d="m5 6 13 11-6 5V2l6 5L5 18"/></symbol>
+<symbol id="i-rayo" viewBox="0 0 24 24"><path fill="currentColor" d="M14 2 5 14h6l-1 8 9-13h-6z"/></symbol>
+<symbol id="i-camara" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M4 6h3l2-3h6l2 3h3q3 0 3 3v9q0 3-3 3H4q-3 0-3-3V9q0-3 3-3m8 2a5 5 0 1 0 0 10 5 5 0 1 0 0-10m0 1.7a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 1 0 0-6.6m7.3-1.9a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 1 0 0-2.2"/></symbol>
+<symbol id="i-linterna" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M6 1h12v2H6zm0 3h12v1l-3 5v11q0 2-2 2h-2q-2 0-2-2V10L6 5zm4.5 8v3a1.5 1.5 0 0 0 3 0v-3a1.5 1.5 0 0 0-3 0"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M5 3Q5 1 7 2l14 9q1.5 1 0 2L7 22q-2 1-2-1z"/></symbol>
+<symbol id="i-pausa" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M4 2h6v20H4zm10 0h6v20h-6z"/></symbol>
+<symbol id="i-siguiente" viewBox="0 0 24 24"><path fill="currentColor" stroke-width="1.4" d="m2 5 10.5 7L2 19zm11 0 10 7-10 7z"/></symbol>
+<symbol id="i-volumen" viewBox="0 0 24 24"><path fill="currentColor" d="M2 9h4l5-5v16l-5-5H2z"/><path d="M15 8.5a5 5 0 0 1 0 7m3.5-10a9.5 9.5 0 0 1 0 13"/></symbol>
+<symbol id="i-mudo" viewBox="0 0 24 24"><path d="M19 13v-2c0-5-2-7-7-7l-2 0M6 7c-1 2-1 3-1 6l-2 4h14M10 20a2.5 2.5 0 0 0 4 0M2 2l20 20"/></symbol>
+<symbol id="i-campana" viewBox="0 0 24 24"><path d="M19 13v-2a7 7 0 1 0-14 0v2l-2 4h18zM10 20a2.5 2.5 0 0 0 4 0M12 2v2"/></symbol>
+<symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="currentColor"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></symbol>
+<symbol id="i-musica" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M8 5 21 2v15c0 4-7 4.5-7 1 0-2.4 3-3 5-3V7L10 9v11c0 4-8 4-8 1 0-3 3-3.7 6-4z"/></symbol>
+<symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v7l4 2"/></symbol>
+<symbol id="i-ajustes" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2" stroke-width="3.5" stroke-dasharray="1.25 3.04"/><circle cx="12" cy="12" r="6.8"/><circle cx="12" cy="12" r="3.2"/></symbol>
+<symbol id="i-calculadora" viewBox="0 0 24 24"><rect x="4" y="1.5" width="16" height="21" rx="3"/><path d="M8 6h8M8 11h.1m3.9 0h.1m3.9 0h.1M8 15h.1m3.9 0h.1M16 15v4m-8 0h.1m3.9 0h.1"/></symbol>
+<symbol id="i-notas" viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h10"/></symbol>
+<symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+<symbol id="i-volver" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="i-lista" viewBox="0 0 24 24"><path d="M3 6h.4M3 12h.4M3 18h.4M8 6h13M8 12h13M8 18h13"/></symbol>
+<symbol id="i-borrar" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3m-10 0 1 15h12l1-15M10 10v7m4-7v7"/></symbol>
+<symbol id="i-cambiar" viewBox="0 0 24 24"><path d="M3 10a9 9 0 0 1 16-4l2 2m0-6v6h-6m6 6a9 9 0 0 1-16 4l-2-2m0 6v-6h6"/></symbol>
+<symbol id="i-telefono" viewBox="0 0 24 24"><rect x="5" y="1.5" rx="3" width="14" height="21"/><path d="M10 4h4m-4 16h4"/></symbol>
+</defs></svg>
+</body>
+</html>
